@@ -7,9 +7,27 @@ import { Analytics } from "@vercel/analytics/react";
 
 const font = Inter({ subsets: ["latin"] });
 
+const SITE_URL = "https://sudarshanmg.vercel.app";
+const TITLE = "Sudarshan — Systems Engineer";
+const DESCRIPTION = "Software Engineer. C/C++, GoLang, TypeScript. I build things that matter.";
+
 export const metadata: Metadata = {
-  title: "Sudarshan — Systems Engineer",
-  description: "Software Engineer. C/C++, GoLang, TypeScript. I build things that matter.",
+  // Makes generated image URLs absolute, which X and OG crawlers require.
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: "Sudarshan",
+    title: TITLE,
+    description: DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 export default function RootLayout({
